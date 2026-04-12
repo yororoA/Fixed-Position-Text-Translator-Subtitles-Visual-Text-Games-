@@ -27,7 +27,7 @@ class SubtitleWindow(tk.Toplevel):
     def __init__(self, master):
         super().__init__(master)
         self.title("实时翻译字幕")
-        self.geometry("800x100+300+800")  # 默认位置
+        self.geometry("1000x150+300+700")  # 增加宽度和高度，并稍微上调位置
         self.attributes("-topmost", True)  # 永远置顶
         self.attributes("-alpha", 0.8)  # 半透明背景
         self.configure(bg="black")
@@ -35,12 +35,12 @@ class SubtitleWindow(tk.Toplevel):
 
         # 字幕文本
         self.label_trans = tk.Label(self, text="等待翻译...", font=("Microsoft YaHei", 14, "bold"),
-                                    bg="black", fg="#00FF00", wraplength=780)
+                                    bg="black", fg="#00FF00", wraplength=980)  # 相应增加 wraplength
         self.label_trans.pack(expand=True, fill="both", padx=10, pady=5)
 
         # 原始文本 (小字)
-        self.label_orig = tk.Label(self, text="", font=("Arial", 8),
-                                   bg="black", fg="gray", wraplength=780)
+        self.label_orig = tk.Label(self, text="", font=("Arial", 10),  # 稍微调大原始文本字体
+                                   bg="black", fg="gray", wraplength=980)  # 相应增加 wraplength
         self.label_orig.pack(side="bottom", pady=2)
 
     def update_text(self, trans_text, orig_text):
@@ -52,7 +52,7 @@ class AutoTranslator:
     def __init__(self):
         self.root = tk.Tk()
         self.root.title("游戏实时翻译器 (GPU)")
-        self.root.geometry("300x180")
+        self.root.geometry("400x250")  # 增加宽高
 
         # 状态控制
         self.is_running = False
